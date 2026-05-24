@@ -1,0 +1,263 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f3ec;
+  --ink: #17211f;
+  --muted: #64706d;
+  --line: #d7d3c7;
+  --panel: #fffdf7;
+  --floor: #e6e0d2;
+  --wall: #26312f;
+  --player: #1c6e7d;
+  --monster: #b4413c;
+  --potion: #3d8b54;
+  --chest: #b77a27;
+  --stairs: #5d4b9a;
+  --flash: #f4c542;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: 18px;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 430px);
+  display: grid;
+  gap: 12px;
+}
+
+.topbar,
+.stats,
+.board-panel,
+.controls,
+.footer-row {
+  border: 2px solid var(--ink);
+  background: var(--panel);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.15rem, 6vw, 1.8rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  background: var(--flash);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1.45rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat {
+  min-width: 0;
+  padding: 10px 8px;
+  border-right: 2px solid var(--ink);
+  text-align: center;
+}
+
+.stat:last-child {
+  border-right: 0;
+}
+
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 1rem;
+}
+
+.board-panel {
+  padding: 12px;
+}
+
+.board {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  background: var(--ink);
+  border: 3px solid var(--ink);
+}
+
+.tile {
+  border: 0;
+  background: var(--floor);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: clamp(1rem, 7vw, 1.9rem);
+  line-height: 1;
+  min-width: 0;
+  min-height: 0;
+  transition: transform 90ms ease, background 90ms ease, color 90ms ease;
+}
+
+.tile.wall {
+  background: var(--wall);
+}
+
+.tile.player {
+  background: var(--player);
+  color: #fffdf7;
+}
+
+.tile.monster {
+  background: var(--monster);
+  color: #fffdf7;
+}
+
+.tile.potion {
+  background: var(--potion);
+  color: #fffdf7;
+}
+
+.tile.chest {
+  background: var(--chest);
+  color: #fffdf7;
+}
+
+.tile.stairs {
+  background: var(--stairs);
+  color: #fffdf7;
+}
+
+.tile.hit {
+  background: var(--flash);
+  color: var(--ink);
+  transform: scale(0.9);
+}
+
+.message {
+  min-height: 44px;
+  margin-top: 12px;
+  border: 2px solid var(--ink);
+  background: #f8e9bc;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.controls button {
+  min-height: 54px;
+  border: 0;
+  border-right: 2px solid var(--ink);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.controls button:last-child {
+  border-right: 0;
+}
+
+.controls button:active,
+.icon-button:active {
+  transform: translate(2px, 2px);
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+
+.legend-item {
+  margin-left: 4px;
+  font-weight: 900;
+}
+
+.legend-item:first-child {
+  margin-left: 0;
+}
+
+.legend-item.player {
+  color: var(--player);
+}
+
+.legend-item.monster {
+  color: var(--monster);
+}
+
+.legend-item.potion {
+  color: var(--potion);
+}
+
+.legend-item.chest {
+  color: var(--chest);
+}
+
+.legend-item.stairs {
+  color: var(--stairs);
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 10px;
+  }
+
+  .footer-row {
+    display: grid;
+  }
+}
+}

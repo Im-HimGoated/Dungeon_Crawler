@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pocket Depths</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Pocket Depths dungeon crawler">
+      <section class="topbar" aria-label="Game status">
+        <div>
+          <p class="eyebrow">Pocket Depths</p>
+          <h1>Survive the next room.</h1>
+        </div>
+        <button class="icon-button" id="restartButton" type="button" aria-label="Restart run" title="Restart run">
+          ↻
+        </button>
+      </section>
+
+      <section class="stats" aria-label="Player stats">
+        <div class="stat">
+          <span>HP</span>
+          <strong id="hpValue">12</strong>
+        </div>
+        <div class="stat">
+          <span>ATK</span>
+          <strong id="attackValue">3</strong>
+        </div>
+        <div class="stat">
+          <span>Floor</span>
+          <strong id="floorValue">1</strong>
+        </div>
+        <div class="stat">
+          <span>Score</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+      </section>
+
+      <section class="board-panel" aria-label="Dungeon board">
+        <div class="board" id="board" role="grid" aria-label="Dungeon map"></div>
+        <div class="message" id="message" role="status" aria-live="polite">Find stairs. Bump monsters. Grab boosts.</div>
+      </section>
+
+      <section class="controls" aria-label="Movement controls">
+        <button type="button" data-move="up" aria-label="Move up">▲</button>
+        <button type="button" data-move="left" aria-label="Move left">◀</button>
+        <button type="button" data-move="down" aria-label="Move down">▼</button>
+        <button type="button" data-move="right" aria-label="Move right">▶</button>
+      </section>
+
+      <section class="footer-row" aria-label="Run details">
+        <div>
+          <span class="legend-item player">●</span> You
+          <span class="legend-item monster">◆</span> Monster
+          <span class="legend-item potion">+</span> Potion
+          <span class="legend-item chest">◇</span> Chest
+          <span class="legend-item stairs">▣</span> Stairs
+        </div>
+        <div>Best <strong id="bestValue">0</strong></div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
