@@ -11,10 +11,9 @@
       <section class="topbar" aria-label="Game status">
         <div>
           <p class="eyebrow">Pocket Depths</p>
-          <h1>Survive the next room.</h1>
+          <h1>Loot. Fight. Descend.</h1>
         </div>
         <button class="icon-button" id="restartButton" type="button" aria-label="Restart run" title="Restart run">
-          ↻
         </button>
       </section>
 
@@ -39,7 +38,7 @@
 
       <section class="board-panel" aria-label="Dungeon board">
         <div class="board" id="board" role="grid" aria-label="Dungeon map"></div>
-        <div class="message" id="message" role="status" aria-live="polite">Find stairs. Bump monsters. Grab boosts.</div>
+        <div class="message" id="message" role="status" aria-live="polite">Find the key. Beat the seal. Escape alive.</div>
       </section>
 
       <section class="controls" aria-label="Movement controls">
@@ -50,12 +49,12 @@
       </section>
 
       <section class="footer-row" aria-label="Run details">
-        <div>
-          <span class="legend-item player">●</span> You
-          <span class="legend-item monster">◆</span> Monster
-          <span class="legend-item potion">+</span> Potion
-          <span class="legend-item chest">◇</span> Chest
-          <span class="legend-item stairs">▣</span> Stairs
+        <div class="legend">
+          <span><span class="legend-icon player" data-type="player"></span> You</span>
+          <span><span class="legend-icon monster" data-type="monster"></span> Monster</span>
+          <span><span class="legend-icon potion" data-type="potion"></span> Potion</span>
+          <span><span class="legend-icon chest" data-type="keyChest"></span> Key</span>
+          <span><span class="legend-icon stairs" data-type="stairs"></span> Stairs</span>
         </div>
         <div>Best <strong id="bestValue">0</strong></div>
       </section>
